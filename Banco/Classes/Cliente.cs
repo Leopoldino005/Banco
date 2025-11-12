@@ -6,28 +6,21 @@ using System.Threading.Tasks;
 
 namespace Banco.Classes
 {
-    public class Cliente
+    public class Cliente : Pessoa
     {
-        private long _cpf;
-        private string _nome;
-        private string _dtnascimento;
-        private long _telefone;
+        public long Telefone { get; private set; }
 
         public Cliente(long cpf, string nome, string dataNascimento, long telefone)
+            : base(cpf, nome, dataNascimento)
         {
-            _cpf = cpf;
-            _nome = nome;
-            _dtnascimento = dataNascimento;
-            _telefone = telefone;
+            Telefone = telefone;
         }
-        public void VerPerfil()
+
+        public override void VerPerfil()
         {
+            base.VerPerfil();
+            Console.WriteLine($"Telefone: {Telefone}");
             Console.WriteLine("---------------------------------------");
-            Console.WriteLine("Perfil:");
-            Console.WriteLine($"Nome: {_nome}");
-            Console.WriteLine($"CPF: {_cpf}");
-            Console.WriteLine($"Data de Nascimento: {_dtnascimento}");
-            Console.WriteLine($"Telefone: {_telefone}");
         }
     }
 }

@@ -9,21 +9,18 @@ namespace Banco.Classes
 {
     public class Agencia
     {
-        private int _codigo;
-        private string _nome;
-        private Conta _conta;
+        public int Codigo { get; private set; }
+        public string Nome { get; private set; }
 
-        public Agencia(int codigo, string nome, Conta conta)
+        public Agencia(int codigo, string nome)
         {
-            _codigo = codigo;
-            _nome = nome;
-            _conta = conta;
+            Codigo = codigo;
+            Nome = nome;
         }
 
         public void ListarAgencias()
         {
-
+            Console.WriteLine($"Agência: {Nome} | Código: {Codigo}");
         }
-
     }
 }
